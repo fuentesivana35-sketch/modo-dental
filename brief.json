@@ -1,0 +1,108 @@
+{
+  "nome": "MODO DENTAL",
+  "slug": "modo-dental",
+  "negocio": "Clínica odontológica multidisciplinaria con equipo joven de especialistas (ficticia, demostración)",
+  "publico": "Adultos de 20 a 40 años (universitarios, profesionistas); secundario: familias y adultos de 40 a 60. San Luis Potosí, S.L.P., México",
+  "identidade": {
+    "cores": {
+      "fundo": "#F5F3EC",
+      "texto": "#17191F",
+      "acento": "#183DEB",
+      "acento2": "#C8F45A",
+      "suave": "#D9E2FF"
+    },
+    "fontes": {
+      "titulo": "Archivo Black",
+      "subtitulo": "Space Grotesk",
+      "texto": "DM Sans"
+    },
+    "clima": [
+      "contemporáneo",
+      "editorial",
+      "seguro",
+      "cercano"
+    ],
+    "tema": "claro",
+    "reglas": [
+      "colores sólidos, sin degradados como recurso",
+      "nada de dientes de caricatura, sonrisas de stock ni cruces médicas",
+      "tipografía oversized, composiciones asimétricas, anillos y círculos geométricos",
+      "sellos gráficos: CARE MODE: ON, SMILE CHECK",
+      "no prometer resultados garantizados"
+    ]
+  },
+  "logo": "",
+  "logo_nota": "Sin archivo. Wordmark tipográfico MODO (protagonista) + DENTAL (descriptor), O con anillo incompleto, hecho en SVG/CSS (no generado por IA).",
+  "copy": {
+    "slogan": "Odontología con otra actitud.",
+    "frase_abertura": "YOUR SMILE. YOUR MODE. WE MAKE IT MATTER.",
+    "subtitulo": "Odontología contemporánea, atención personalizada y un equipo preparado para cuidar cada detalle de tu sonrisa.",
+    "diferenciais": [
+      "equipo joven con diferentes especialidades",
+      "atención multidisciplinaria",
+      "comunicación clara y cercana",
+      "tratamientos personalizados",
+      "enfoque preventivo y educativo"
+    ],
+    "textos_prontos": "Brief de marca PDF: C:/Users/greta/Downloads/brief modo dental .pdf (secciones 02 a 08, servicios, FAQ, proceso, CTA final)",
+    "depoimentos_reais": []
+  },
+  "equipo_ficticio": [
+    {
+      "nombre": "Dr. Daniel Herrera",
+      "especialidad": "Odontología general y rehabilitación oral",
+      "experiencia": "12 años"
+    },
+    {
+      "nombre": "Dra. Valeria Montes",
+      "especialidad": "Ortodoncia y ortopedia maxilar",
+      "experiencia": "8 años"
+    },
+    {
+      "nombre": "Dra. Camila Torres",
+      "especialidad": "Endodoncia",
+      "experiencia": "7 años"
+    },
+    {
+      "nombre": "Dr. Sebastián Ríos",
+      "especialidad": "Cirugía oral e implantología",
+      "experiencia": "10 años"
+    }
+  ],
+  "referencias": [
+    "Modern Clinical Culture: editorial + diseño gráfico contemporáneo + lifestyle",
+    "Consultorio con pared cobalto, madera clara y silla amarilla (brief p.8)",
+    "Pósters tipográficos con círculos y rayas cobalto (brief p.7 y p.13)"
+  ],
+  "whatsapp": {
+    "numero": "524440000000",
+    "mensagem": "¡Hola! Quiero agendar una cita en MODO DENTAL."
+  },
+  "email_contato": "hola@mododental.mx (ficticio, aprobado por el usuario para la demostración)",
+  "contacto_ficticio": {
+    "direccion": "Av. Himno Nacional 1230, local 4, San Luis Potosí, S.L.P.",
+    "instagram": "@mododental.mx",
+    "horario": "Lunes a viernes 9:00–19:00 · Sábado 9:00–14:00 · Con cita previa"
+  },
+  "secoes": [
+    "inicio",
+    "nosotros",
+    "servicios",
+    "equipo",
+    "experiencia",
+    "proceso",
+    "faq",
+    "contacto"
+  ],
+  "conceito": "Una sola toma atraviesa la clínica, de la recepción cobalto al sillón, y la lámpara del consultorio se enciende al final (Modern Clinical Culture).",
+  "modelos": {
+    "video": "google/veo-3.1",
+    "imagem": "google/gemini-3-pro-image"
+  },
+  "aviso": "Todos los datos, profesionales, credenciales, dirección y canales son inventados para una demostración. No presentar como clínica real ni usar para captar pacientes reales.",
+  "alcance_final": {
+    "video": "1 (veo-3.1, 1080p, 8 s, sin audio)",
+    "imagenes": "10 (cuadro clave + 9 de secciones: nosotros, 6 servicios, equipo grupal, experiencia)",
+    "contacto": "sin imagen: bloque cobalto sólido + sonrisa SVG que se dibuja con el scroll"
+  }
+}
