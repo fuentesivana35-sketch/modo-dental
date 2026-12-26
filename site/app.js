@@ -11,14 +11,14 @@
   if (carga) {
     const arco = $(".carga-arco", carga);
     const pct = $("[data-carga-pct]", carga);
-    const N = 14;
+    const N = 13;
     const dentes = [];
     for (let i = 0; i < N; i++) {
       const t = i / (N - 1);              // 0..1 a lo largo de la sonrisa
       const e = document.createElement("i");
       e.style.left = `calc(${(t * 100).toFixed(2)}% - 4px)`;
-      e.style.top = `${(Math.pow(t * 2 - 1, 2) * 42).toFixed(1)}px`;
-      e.style.transform = `rotate(${((t - .5) * 26).toFixed(1)}deg)`;
+      e.style.top = `${((1 - Math.pow(t * 2 - 1, 2)) * 42).toFixed(1)}px`;   // centro abajo: sonrisa
+      e.style.transform = `rotate(${((.5 - t) * 26).toFixed(1)}deg)`;
       arco.appendChild(e); dentes.push(e);
     }
     let fin = false;

@@ -7,7 +7,7 @@ window.SITE = {
   },
 
   contato: {
-    email: "hola@mododental.mx", // ficticio (demostración)
+    email: "hola@mododental.ejemplo", // ficticio (demostración)
     // Opcional: clave de Web3Forms (https://web3forms.com). Si está vacío, usa FormSubmit.
     web3formsChave: "",
     assunto: "Nueva solicitud de cita · sitio MODO DENTAL",
