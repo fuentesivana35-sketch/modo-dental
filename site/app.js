@@ -32,7 +32,7 @@
     };
     if (reduzir) { raiz.classList.remove("carregando"); carga.remove(); }
     else {
-      const t0 = performance.now(), minimo = 1500, maximo = 4200;
+      const t0 = performance.now(), minimo = 1400, maximo = 1700;   // con el cierre, máximo 2 s
       let listo = document.readyState === "complete";
       addEventListener("load", () => (listo = true));
       const paso = (ahora) => {
@@ -231,6 +231,7 @@
     const len = arco.getTotalLength();
     arco.style.strokeDasharray = len;
     const desenhar = () => {
+      if (sorriso.dataset.propio) return;   // la controla animaciones.js
       const r = sorriso.getBoundingClientRect();
       const t = reduzir ? 1 : Math.min(1, Math.max(0, (innerHeight * 0.95 - r.top) / (innerHeight * 0.6)));
       arco.style.strokeDashoffset = len * (1 - t);

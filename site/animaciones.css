@@ -1,0 +1,106 @@
+/*  MODO DENTAL · animaciones de las 13 rayitas.
+    Todo cuelga de html.anim: sin esa clase (movimiento reducido o fallo) la página se ve como siempre.  */
+
+/* ── Sustituye el fundido hacia arriba: el contenido ya está y 13 marcas se alinean bajo cada rótulo ── */
+html.anim .revelar { opacity: 1; transform: none; transition: background .4s var(--ease), color .4s, box-shadow .4s var(--ease), translate .4s var(--ease); transition-delay: 0s; }
+html.anim .lin > span { transform: none; transition: none; }
+html.anim .rotulo { position: relative; }
+html.anim .rotulo::after { content: ""; position: absolute; left: 0; top: 100%; margin-top: 6px; width: 99px; height: 6px;
+  background: repeating-linear-gradient(90deg, currentColor 0 3px, transparent 3px 8px); clip-path: inset(0 100% 0 0); pointer-events: none; }
+html.anim .visto .rotulo::after { animation: tics .9s steps(13) .15s forwards; }
+@keyframes tics { to { clip-path: inset(0 0 0 0); } }
+
+/* ── Las rayitas ── */
+.dientes { display: flex; justify-content: space-between; align-items: flex-start; width: 210px; height: 46px; padding: 9px 16px;
+  background: var(--tinta); border-radius: 24px; pointer-events: none; }
+.dientes i { position: relative; display: block; width: 6px; height: 19px; border-radius: 2px; background: var(--lima); transform-origin: 50% 0; }
+.dientes i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #fff; opacity: 0; box-shadow: 0 0 10px 3px #fff; }
+.dientes-brillo { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; }
+.dientes-brillo::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 34px; background: rgb(255 255 255 / .6);
+  transform: translateX(-60px) skewX(-18deg); }
+
+/* ── 01 Portada: la luz de la lámpara abre Nosotros ── */
+.luz-brillo, .luz-velo, .luz-fita { position: absolute; inset: 0; pointer-events: none; opacity: 0; }
+.luz-brillo { background: radial-gradient(circle at var(--lx, 53%) var(--ly, 27%), #fff 0, rgb(255 250 228 / .75) 12%, transparent 46%); }
+.luz-velo { background: radial-gradient(circle at var(--lx, 53%) var(--ly, 27%), #fff 0, var(--fundo) 45%); }
+html.anim .fita { position: relative; }
+.luz-fita { background: linear-gradient(90deg, transparent 15%, #fffdf2 50%, transparent 85%); }
+
+/* ── Carga ── */
+html.anim .carga-arco i { transition: background .12s, scale .3s var(--ease); }
+html.anim .carga-arco i.on { scale: 1 1.2; }
+
+/* ── 02 Nosotros ── */
+.capa { position: absolute; z-index: -1; pointer-events: none; }
+.capa > * { position: absolute; }
+.reflejo { border-radius: 50%; overflow: hidden; }
+.reflejo::before { content: ""; position: absolute; top: -20%; bottom: -20%; left: 0; width: 45%; background: rgb(255 255 255 / .95); transform: translateX(-130%) skewX(-18deg); }
+.reflejo.pasa::before { animation: reflejo 1s var(--ease); }
+@keyframes reflejo { to { transform: translateX(330%) skewX(-18deg); } }
+.chispa { position: absolute; z-index: 3; left: 0; top: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--lima); box-shadow: 0 0 14px 5px var(--lima); pointer-events: none; }
+html.anim .conceito::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; background: var(--cobalto); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
+html.anim .conceito.encendida::after { transform: scaleX(1); }
+
+/* ── 03 Servicios ── */
+html.anim .servicos-aneis { animation: none; }
+html.anim .servicos-aneis g, html.anim .servicos-aneis .aguja { transform-origin: 150px 150px; transition: transform .8s cubic-bezier(.34, 1.3, .64, 1); }
+.servico-media { position: relative; min-width: 0; }
+.servico-media .dientes { position: absolute; left: 50%; bottom: 0; translate: -50% 0; }
+.viajera { position: fixed !important; z-index: 40; margin: 0; translate: none !important; }
+
+/* ── 04 Equipo ── */
+html.anim .equipo-cab, html.anim .fichas { position: relative; z-index: 1; }
+html.anim .equipo-foto { z-index: 0; }
+html.anim .aro::before { display: none; }
+html.anim .aro { z-index: 2; }
+.foco-velo, .foco-persona { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0; transition: opacity .5s var(--ease), transform .7s var(--ease); }
+.foco-velo { background: radial-gradient(ellipse 12% 58% at var(--cx) 58%, transparent 60%, rgb(246 243 236 / .7) 100%); }
+.foco-persona { max-width: none; transform-origin: var(--cx) 88%;
+  -webkit-mask-image: radial-gradient(ellipse 8.5% 36% at var(--cx) 66%, #000 70%, transparent 100%), radial-gradient(ellipse 5.5% 15% at var(--cx) var(--cab), #000 70%, transparent 100%);
+          mask-image: radial-gradient(ellipse 8.5% 36% at var(--cx) 66%, #000 70%, transparent 100%), radial-gradient(ellipse 5.5% 15% at var(--cx) var(--cab), #000 70%, transparent 100%); }
+.equipo-foto.enfocada .foco-velo { opacity: 1; }
+.equipo-foto.enfocada .foco-persona { opacity: 1; transform: scale(1.04); }
+.persona { position: absolute; z-index: 1; border: 0; padding: 0; background: transparent; cursor: pointer; }
+.union { position: absolute; left: 0; top: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; overflow: visible; }
+.union path { fill: none; stroke: var(--cobalto); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ── 05 Experiencia ── */
+.lampara { width: 16%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; opacity: 0; transition: opacity 1.4s ease;
+  background: radial-gradient(circle, #fff 0, rgb(255 231 150 / .85) 24%, rgb(255 231 150 / 0) 68%); }
+.capa.encendida .lampara { opacity: 1; }
+.senal { aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; border: 4px solid var(--lima); box-shadow: 0 0 0 2px var(--tinta), 0 0 26px 8px rgb(200 244 90 / .8); opacity: 0; transition: opacity .5s, left .7s var(--ease), top .7s var(--ease), width .7s var(--ease); }
+.capa.senala .senal { opacity: 1; }
+.figura-giro { filter: drop-shadow(0 5px 5px rgb(23 25 31 / .35)); animation: figura 9s ease-in-out infinite alternate; }
+@keyframes figura { from { transform: perspective(260px) rotateY(-32deg) scale(1.18); } to { transform: perspective(260px) rotateY(32deg) scale(1.18); } }
+html.anim .detalhes > div { position: relative; }
+html.anim .detalhes > div::before { content: ""; position: absolute; left: -14px; top: 16px; width: 5px; height: 18px; border-radius: 2px; background: var(--cobalto); transform: scaleY(0); transition: transform .35s var(--ease); }
+html.anim .detalhes > div.senalado::before { transform: scaleY(1); }
+
+/* ── 06 Proceso ── */
+html.anim .secao--tinta .passos { position: relative; }
+.escalera { position: absolute; left: 0; top: 0; background: none; padding: 0 8px; width: 170px; height: 20px; opacity: 0; }
+.escalera i { width: 5px; height: 15px; }
+html.anim .passo.encendida { box-shadow: 0 0 0 5px rgb(200 244 90 / .45); translate: 0 -4px; }
+
+/* ── 07 Preguntas: el + gira como un interruptor ── */
+html.anim .faq-lista .mais { transition: transform .55s cubic-bezier(.34, 1.8, .64, 1), background .3s; }
+
+/* ── 08 Contacto ── */
+html.anim .sorriso-sello { opacity: 1; bottom: auto; top: var(--sello, 30%); transform: translate(-50%, -50%) rotate(-3deg); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; white-space: nowrap; z-index: 1; }
+html.anim .sorriso-sello::before { content: ""; position: absolute; inset: -14px -10px; }
+html.anim .sorriso-sello:active { cursor: grabbing; }
+html.anim .sorriso-sello:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+html.anim .botao.encendido { --sombra: var(--lima); box-shadow: 0 0 0 4px #fff, 0 0 30px 8px var(--lima); }
+.sonrisa-final { margin: 0 auto; }
+
+/* ── Lo que no se ve, se pausa ── */
+html.anim .fuera, html.anim .fuera * { animation-play-state: paused !important; }
+
+@media (max-width: 860px) {
+  .servico-media { order: -1; }
+  .servico-media .dientes { width: 180px; height: 40px; padding: 8px 14px; }
+  .servico-media .dientes i { width: 5px; height: 16px; }
+  .escalera { height: 14px; }
+  .escalera i { height: 11px; }
+  html.anim .detalhes > div::before { left: -11px; }
+}
